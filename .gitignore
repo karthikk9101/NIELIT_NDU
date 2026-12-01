@@ -21,3 +21,6 @@
 
 **/demo.v
 **/demo_tb.v
+**/new.c
+**/demo.out
+**/*.out
