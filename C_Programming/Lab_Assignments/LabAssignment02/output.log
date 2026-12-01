@@ -1,0 +1,1006 @@
+.........................Q01.........................
+//CODE
+
+#include <stdio.h>
+
+//count digits
+int countdigits(int n){
+    int count=0;
+
+    while (n>0){
+        count=count+1;
+        n=n/10;
+    }
+
+    return count;
+}
+
+//sum of digits
+int sumofdigits(int n){
+
+    int buffer=0;
+    int a=0;
+    while (n>0){
+        a=n%10;
+        buffer=buffer+a;
+        n=n/10;
+    }
+    return buffer;
+}
+
+//product
+int product(int n){
+    int buffer=1;
+    int b=0;
+    while (n>0){
+        b=n%10;
+        buffer=buffer*b;
+        n=n/10;
+    }
+    return buffer;
+}
+
+//largest digit
+int largest(int n){
+    int buf=0;
+    int digit;
+    while (n>0){
+        digit=n%10;
+        if (digit>buf){
+            buf = digit;
+        }
+        n=n/10;
+    }
+    return buf;
+}
+
+//smallest digit
+int smallest(int n){
+    int buf=9;
+    int digit;
+    while (n>0){
+        digit=n%10;
+        if (digit<buf){
+            buf = digit;
+        }
+        n=n/10;
+    }
+    return buf;
+}
+
+//main program
+int main(){
+    int n;
+    printf("Enter digit: ");
+    scanf("%d",&n);
+
+    printf("Number of digits  : %d\n",countdigits(n));
+    printf("Sum of digits     : %d\n",sumofdigits(n));
+    printf("Product of digits : %d\n",product(n));
+    printf("Largest of digits : %d\n",largest(n));
+    printf("Smallest of digits: %d\n",smallest(n));
+    return 0;
+
+}
+
+//ALGORITHM
+
+Q01]
+
+Step 01: Read an integer from the user.
+Step 02: Use a funciton to count its digits by repeatedly dividing it by 10.
+Step 03: Use a funciton to find the sum of its digits.
+Step 04: Use a funciton to find the product of its digits.
+Step 05: Use a funciton to find the largest and smallest digits.
+Step 06: Display the digit count, sum, product, largest digit, and smallest digit.
+
+//OUTPUTS
+
+1]
+
+Enter digit: 53972
+Number of digits  : 5
+Sum of digits     : 26
+Product of digits : 1890
+Largest of digits : 9
+Smallest of digits: 2
+
+2]
+
+Enter digit: 65295
+Number of digits  : 5
+Sum of digits     : 27
+Product of digits : 2700
+Largest of digits : 9
+Smallest of digits: 2
+
+3]
+
+Number of digits  : 4
+Sum of digits     : 15
+Product of digits : 0
+Largest of digits : 9
+Smallest of digits: 0
+
+.........................Q02.........................
+//CODE
+
+#include <stdio.h>
+
+int reverse(int n){
+    int a=0;
+    int digit;
+
+    while(n>0){
+        digit=n%10;
+        a=a*10+digit;
+        n=n/10;
+    }
+    return a;
+}
+
+int palindrome(int n){
+    if (n==reverse(n)){
+        return 1;}
+    else{
+        return 0;
+    }
+}
+
+int main(){
+
+    int x,rev;
+    printf("Enter a positive number: ");
+    scanf("%d",&x);
+
+    rev = reverse(x);
+    printf("Reversed number: %d\n",rev);
+
+    if (palindrome(x)){
+        printf("Positive palindrome.\n");
+    }
+    else{
+        printf("Negative palindrome.\n");
+    }
+    return 0;
+}
+
+//ALGORITHM
+
+Q02]
+
+Step 01: Read a positive integer from the user.
+Step 02: Extract each digit using the remainder after dividing by 10.
+Step 03: Build the reversed number by multiplying the current result by 10 and adding the extracted digit.
+Step 04: Display the reversed number.
+Step 05: Compare the original number with its reverse.
+Step 06: Display whether the number is a palindrome.
+
+//OUTPUTS
+
+1]
+
+Enter a positive number: 32123
+Reversed number: 32123
+Positive palindrome.
+
+2]
+
+Enter a positive number: 23142
+Reversed number: 24132
+Negative palindrome.
+
+3]
+
+Enter a positive number: 67576
+Reversed number: 67576
+Positive palindrome.
+
+.........................Q03.........................
+//CODE
+
+#include <stdio.h>
+
+int count(int n){
+    int buffer=0;
+
+    if (n==0){
+        return 1;
+    }
+    while (n>0){
+        buffer++;
+        n=n/10;
+    }
+    return buffer;
+}
+
+int power(int n,int exp){
+    int res=1;
+    while (exp>0){
+        res=res*n;
+        exp=exp-1;
+    }
+    return res;
+}
+
+int isarm(int n)
+{
+    int original = n;
+    int digit, sum = 0;
+    int digits = count(n);
+
+    while (n > 0)
+    {
+        digit = n % 10;
+        sum = sum + power(digit, digits);
+        n = n / 10;
+    }
+
+    return sum == original;
+}
+
+int main(){
+    
+    int l,h,i;
+
+    printf("Enter lower limits: ");
+    scanf("%d",&l);
+
+    printf("Enter upper limit: ");
+    scanf("%d",&h);
+
+    printf("Armstrong numbers: \n");
+
+    for (i = l; i <= h; i++)
+    {
+        if (isarm(i))
+            printf("%d ", i);
+    }
+
+    printf("\n");
+
+    return 0;
+}
+
+//ALGORITHM
+
+Q03]
+
+Step 01: Use a function to count the digits in a number.
+Step 02: Use a function to calculate a number raised to a given power.
+Step 03: Use a function to check whether a number is an Armstrong number.
+Step 04: Read the lower and upper limits from the user.
+Step 05: Check each number in the range using the Armstrong-checking function.
+Step 06: Display the Armstrong numbers found in the range.
+
+//OUTPUTS
+
+1]
+
+Enter lower limits: 1
+Enter upper limit: 30
+Armstrong numbers: 
+1 2 3 4 5 6 7 8 9 
+
+2]
+
+Enter lower limits: 1
+Enter upper limit: 300
+Armstrong numbers: 
+1 2 3 4 5 6 7 8 9 153
+
+3]
+
+Enter lower limits: 1
+Enter upper limit: 450
+Armstrong numbers: 
+1 2 3 4 5 6 7 8 9 153 370 371 407 
+
+.........................Q04.........................
+//CODE
+
+#include <stdio.h>
+
+int main(){
+    int n,i;
+    int num=1;
+    printf("Enter rows: ");
+    scanf("%d",&n);
+
+    for (i=0;i<=n;i++){
+        for (int j=0;j<=i;j++){
+            printf("%d ",num);
+            num=num+1;
+        }
+        printf("\n");
+    }
+    return 0;
+}
+
+//ALGORITHM
+
+Q04]
+
+Step 01: Declare the row counter and the number to print.
+Step 02: Read the number of rows from the user.
+Step 03: Use nested loops to print the increasing number pattern.
+Step 04: Move to a new line after printing the numbers in each row.
+
+//OUTPUTS
+
+1]
+
+Enter rows: 4
+1 
+2 3 
+4 5 6 
+7 8 9 10 
+11 12 13 14 15 
+
+2]
+
+1 
+2 3 
+4 5 6 
+7 8 9 10 
+11 12 13 14 15 
+16 17 18 19 20 21 
+22 23 24 25 26 27 28
+
+3]
+
+Enter rows: 7
+1 
+2 3 
+4 5 6 
+7 8 9 10 
+11 12 13 14 15 
+16 17 18 19 20 21 
+22 23 24 25 26 27 28 
+29 30 31 32 33 34 35 36 
+
+.........................Q05.........................
+
+1]
+
+Enter number of entries: 4
+Enter entries:
+32
+45
+12
+74
+Maximum value   : 74
+Minimum value   : 12
+Sum             : 161
+Average         : 1049824.00
+Odd count       : 1
+Even count      : 3
+
+2]
+
+Enter number of entries: 5
+Enter entries:
+35
+16
+42
+84
+59
+Maximum value   : 84
+Minimum value   : 16
+Sum             : 234
+Average         : 839874.00
+Odd count       : 2
+Even count      : 3
+
+3]
+
+Enter number of entries: 7
+Enter entries:
+234
+523
+165
+724
+960
+582
+471
+Maximum value   : 960
+Minimum value   : 165
+Sum             : 3657
+Average         : 600399.00
+Odd count       : 3
+Even count      : 4
+
+.........................Q06.........................
+
+1]
+
+nter number of elements: 5
+Enter elements: 
+12
+34
+21
+65
+34
+Second largest number: 34
+
+2]
+
+Enter number of elements: 4
+Enter elements: 
+23
+65
+4
+98
+Second largest number: 65
+
+3]
+
+Enter number of elements: 6
+Enter elements: 
+23
+32
+54
+38
+96
+56
+Second largest number: 56
+
+.........................Q07.........................
+
+1]
+
+Enter number of elements: 4
+Enter array elements:
+1
+3
+5
+2
+Reversed array:
+2 5 3 1 
+
+2]
+
+Enter number of elements: 3
+Enter array elements:
+3 
+45
+6
+Reversed array:
+6 45 3 
+
+3]
+
+Enter number of elements: 5
+Enter array elements:
+12
+43
+22
+56
+64
+Reversed array:
+64 56 22 43 12 
+
+.........................Q08..........................
+
+1]
+
+Enter number of elements: 6
+Enter array elements:
+10 20 10 30 10 40
+Enter value to search: 10
+Position: 1
+Position: 3
+Position: 5
+Element found
+Frequency = 3
+
+2]
+
+Enter number of elements: 5
+Enter array elements:
+12 35 65 35 67
+Enter value to search: 65
+Position: 3
+Element found
+Frequency = 1
+
+3]
+
+Enter number of elements: 6
+Enter array elements:
+12 43 65 38 87 93
+Enter value to search: 08
+Element not found
+
+.........................Q09..........................
+
+1]
+
+1. Addition
+2. Subtraction
+3. Multiplication
+4. Division
+5. Modulus
+Enter your choice: 3
+Enter two integers: 12 3
+Result = 36
+
+2]
+
+1. Addition
+2. Subtraction
+3. Multiplication
+4. Division
+5. Modulus
+Enter your choice: 4
+Enter two integers: 36 9
+Result = 4.00
+
+3]
+
+1. Addition
+2. Subtraction
+3. Multiplication
+4. Division
+5. Modulus
+Enter your choice: 5
+Enter two integers: 40 8
+Result = 0
+
+.........................Q10.........................
+
+1]
+
+Enter a line of text: KartHIK K
+Uppercase letters = 5
+Lowercase letters = 3
+Digits = 0
+Spaces = 1
+Vowels = 2
+Consonants = 6
+Special characters = 0
+
+2]
+
+Enter a line of text: Somwhere Far Away 0080 @
+Uppercase letters = 3
+Lowercase letters = 12
+Digits = 4
+Spaces = 4
+Vowels = 6
+Consonants = 9
+Special characters = 1
+
+3]
+
+Enter a line of text: Quick Succession 1010
+Uppercase letters = 2
+Lowercase letters = 13
+Digits = 4
+Spaces = 2
+Vowels = 6
+Consonants = 9
+Special characters = 0
+
+.........................Q11.........................
+
+1]
+
+Enter number of elements: 3
+Enter elements:
+9 13 43
+Prime numbers: 13 43 
+Total prime elements = 2
+
+2]
+
+Enter number of elements: 4
+Enter elements:
+4 10 22 56
+Prime numbers: 
+Total prime elements = 0
+
+3]
+
+Enter number of elements: 5
+Enter elements:
+12 32 45 65 78
+Prime numbers: None.
+Total prime elements = 0
+
+.........................Q12.........................
+
+1]
+
+Enter number of elements: 5
+Enter elements:
+1 2 3 4 5
+Enter rotation count: 2
+Enter direction (L/R): L
+Rotated array: 3 4 5 1 2 
+
+2]
+
+Enter number of elements: 4
+Enter elements:
+23 45 62 21
+Enter rotation count: 3
+Enter direction (L/R): R
+Rotated array: 45 62 21 23 
+
+3]
+
+Enter number of elements: 3
+Enter elements:
+3 5 7
+Enter rotation count: 1
+Enter direction (L/R): L
+Rotated array: 5 7 3 
+
+.........................Q13.........................
+
+1]
+
+Enter number of elements: 6
+Enter elements:
+12 20 30 20 56 42
+Array after removing duplicates: 12 20 30 56 42 
+
+2]
+
+Enter number of elements: 4
+Enter elements:
+10 20 30 40
+Array after removing duplicates: 10 20 30 40 
+
+3]
+
+Enter number of elements: 5
+Enter elements:
+12 12 12 12 12
+Array after removing duplicates: 12 
+
+.........................Q14.........................
+
+1]
+
+Enter size of first array: 3
+Enter first array:
+1 2 3
+Enter size of second array: 3
+Enter second array:
+4 5 6
+Merged array: 1 2 3 4 5 6 
+
+2]
+
+Enter size of first array: 3
+Enter first array:
+11 11 21
+Enter size of second array: 4
+Enter second array:
+11 21 11
+11
+Merged array: 11 11 11 21 21 11 11 
+
+3]
+
+Enter size of first array: 2
+Enter first array:
+11 11
+Enter size of second array: 3
+Enter second array:
+22 22 22
+Merged array: 11 11 22 22 22 
+
+.........................Q15.........................
+
+1]
+
+Enter rows and columns: 2 3
+Enter matrix elements:
+1 2 3
+4 5 6
+Row 1 sum = 6
+Row 2 sum = 15
+Column 1 sum = 5
+Column 2 sum = 7
+Column 3 sum = 9
+Row with maximum sum = 2
+Maximum row sum = 15
+Column with maximum sum = 3
+Maximum column sum = 9
+
+2]
+
+Enter rows and columns: 3 3
+Enter matrix elements:
+3 2 5
+5 7 9
+12 43 11
+Row 1 sum = 10
+Row 2 sum = 21
+Row 3 sum = 66
+Column 1 sum = 20
+Column 2 sum = 52
+Column 3 sum = 25
+Row with maximum sum = 3
+Maximum row sum = 66
+Column with maximum sum = 2
+Maximum column sum = 52
+
+3]
+
+Enter rows and columns: 1 1
+Enter matrix elements:
+32
+Row 1 sum = 32
+Column 1 sum = 32
+Row with maximum sum = 1
+Maximum row sum = 32
+Column with maximum sum = 1
+Maximum column sum = 32
+
+.........................Q16.........................
+
+1]
+
+Enter rows and columns: 3 3
+Enter matrix elements:
+1 2 3
+4 5 6
+7 8 9
+Saddle point = 7
+Position = (3, 1)
+
+2]
+
+Enter rows and columns: 2 3
+Enter matrix elements:
+1 3 2
+1 5 7
+Saddle point = 1
+Position = (1, 1)
+Saddle point = 1
+Position = (2, 1)
+
+3]
+
+Enter rows and columns: 4 4
+Enter matrix elements:
+32 45 72 32
+56 98 12 42
+54 38 73 40
+51 62 90 38
+No saddle point found
+
+.........................Q17.........................
+
+1]
+
+Enter a positive integer: 4521
+Sum of digits = 12
+Single digit result = 3
+
+2]
+
+Enter a positive integer: 31653
+Sum of digits = 18
+Single digit result = 9
+
+3]
+
+Enter a positive integer: 6591
+Sum of digits = 21
+Single digit result = 3
+
+.........................Q18.........................
+
+1]
+
+Enter number of elements: 5
+Enter elements:
+10 20 30 40 50
+Maximum = 50
+Minimum = 10
+Average = 30.00
+
+2]
+
+Enter number of elements: 4
+Enter elements:
+32 45 69 21
+Maximum = 69
+Minimum = 21
+Average = 41.75
+
+3]
+
+Enter number of elements: 6   
+Enter elements:
+42 58 64 37 51 20
+Maximum = 64
+Minimum = 20
+Average = 45.33
+
+.........................Q19.........................
+
+1]
+
+Enter three numbers: 23 47 41
+Ascending order: 23 41 47
+
+2]
+
+Enter three numbers: 45 32 12
+Ascending order: 12 32 45
+
+3]
+
+Enter three numbers: 78 90 22  
+Ascending order: 22 78 90
+
+.........................Q20.........................
+
+1]
+
+Enter number of elements: 5
+Enter elements:
+10 20 30 40 50
+Sum = 150
+Maximum = 50
+Minimum = 10
+Average = 30.00
+
+2]
+
+Enter number of elements: 4
+Enter elements:
+23 31 56 72
+Sum = 182
+Maximum = 72
+Minimum = 23
+Average = 45.50
+
+3]
+
+Enter number of elements: 2
+Enter elements:
+34 21
+Sum = 55
+Maximum = 34
+Minimum = 21
+Average = 27.50
+
+.........................Q21.........................
+
+1]
+
+Enter a string: Karthik
+Reversed string: kihtraK
+
+2]
+
+Enter a string: Occasions
+Reversed string: snoisaccO
+
+3]
+
+Enter a string: MalayalaM
+Reversed string: MalayalaM
+
+.........................Q22.........................
+
+1]
+
+Enter a sentence: Streets
+Not a palindrome
+
+2]
+
+Enter a sentence: Malayalam
+Palindrome
+
+3]
+
+Enter a sentence: Haxorous
+Not a palindrome
+
+.........................Q23.........................
+
+1]
+
+Enter a sentence: they too and i too too talk about it
+Enter the word to search: too
+Frequency = 3
+
+2]
+
+Enter a sentence: i slept, he slept and she slept
+Enter the word to search: he  
+Frequency = 1
+
+3]
+
+Enter a sentence: Phobias are a menace
+Enter the word to search: some
+Frequency = 0
+
+.........................Q24.........................
+
+1]
+
+Enter a sentence: Sometimes its hard to know
+Number of words = 5
+Longest word = Sometimes
+Length of longest word = 9
+Shortest word = to
+Length of shortest word = 2
+
+2]
+
+Enter a sentence: The day is done the time has come
+Number of words = 8
+Longest word = done
+Length of longest word = 4
+Shortest word = is
+Length of shortest word = 2
+
+3]
+
+Enter a sentence: Rust
+Number of words = 1
+Longest word = Rust
+Length of longest word = 4
+Shortest word = Rust
+Length of shortest word = 4
+
+.........................Q25.........................
+
+1]
+
+1. Length
+2. Copy
+3. Compare
+4. Concatenate
+Enter choice: 1
+Enter string: Karthik
+Length = 7
+
+2]
+
+1. Length
+2. Copy
+3. Compare
+4. Concatenate
+Enter choice: 3
+Enter first string: Malayalam
+Enter second string: malayalam
+Strings are different
+
+3]
+
+1. Length
+2. Copy
+3. Compare
+4. Concatenate
+Enter choice: 4
+Enter first string: Butter
+Enter second string: Cheese
+Concatenated string = ButterCheese
+
+.........................Q26.........................
+
+1]
+
+Enter number of names: 3
+Enter name 1: Some
+Enter name 2: Time
+Enter name 3: Apocalypse
+Names in alphabetical order:
+Apocalypse
+Some
+Time
+.........................Q27.........................
+.........................Q28.........................
+.........................Q29.........................
