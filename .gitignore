@@ -18,9 +18,10 @@
 
 **/*.vcd
 **/*.gitignore
-
+**demo.cpp
 **/demo.v
 **/demo_tb.v
 **/new.c
 **/demo.out
 **/*.out
+**C_Programming/C++/Class_C++
