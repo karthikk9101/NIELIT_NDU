@@ -137,3 +137,6 @@ int main()
 
     return 0;
 }
+
+
+/*------------------Stack using */
