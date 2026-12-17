@@ -68,7 +68,7 @@ int main()
 }
 
 
-/*--------------Stack using Struct---------------*/
+/*--------------Stack using Struct---------------
 
 #include <stdio.h>
 #define MAX 5
